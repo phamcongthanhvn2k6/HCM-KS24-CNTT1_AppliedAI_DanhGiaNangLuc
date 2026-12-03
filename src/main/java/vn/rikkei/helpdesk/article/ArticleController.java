@@ -21,8 +21,9 @@ public class ArticleController {
 
     @GetMapping
     public List<ArticleResponse> list(@RequestParam(required = false) String category) {
-        List<Article> ds = category == null ? articleRepository.findAllByOrderByIdAsc()
-                : articleRepository.findByCategoryOrderByIdAsc(category.toUpperCase());
+        List<Article> ds = (category == null || category.isBlank())
+                ? articleRepository.findAllByOrderByIdAsc()
+                : articleRepository.findByCategoryOrderByIdAsc(category.trim().toUpperCase());
         return ds.stream().map(a -> new ArticleResponse(a.getId(), a.getTitle(), a.getCategory(), a.getContent())).toList();
     }
 }
